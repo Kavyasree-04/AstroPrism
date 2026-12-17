@@ -9,7 +9,7 @@ import BirthChartCalculator from "@/components/birth-chart-calculator";
 import RelationshipReflection from "@/components/relationship-reflection";
 import YearAheadReflection from "@/components/year-ahead-reflection";
 import { astrologyServices } from "@/data/services";
-import { BackendApiError, getCurrentUser } from "@/lib/backend-api";
+import { AuthError, getCurrentUser } from "@/lib/server/auth";
 
 type ServiceParams = {
   params: Promise<{ slug: string }>;
@@ -155,7 +155,7 @@ async function getBirthChartAccess(): Promise<{ canCalculate: boolean; authentic
       authenticated: true,
     };
   } catch (error) {
-    if (error instanceof BackendApiError && error.status === 403) return { canCalculate: false, authenticated: true };
+    if (error instanceof AuthError && error.status === 403) return { canCalculate: false, authenticated: true };
     return { canCalculate: false, authenticated: false };
   }
 }

@@ -1,8 +1,8 @@
 # AstroPrism
 
-AstroPrism is a responsive astrology website built around reflection, curiosity, and personal agency. It presents reading themes and evergreen prompts for the 12 Sun signs, a consultation enquiry demo, Express-backed customer accounts, appointment requests, and a role-restricted admin workspace.
+AstroPrism is a responsive astrology website built around reflection, curiosity, and personal agency. It presents reading themes and evergreen prompts for the 12 Sun signs, a consultation enquiry demo, customer accounts, appointment requests, and a role-restricted admin workspace.
 
-The app's birth-chart calculator works locally with its offline city database and calculation modules. Horoscope and reflection experiences remain in the browser. The public consultation enquiry remains a local demo and does not persist form data. The frontend sends account and appointment operations to the Express API, which uses the restricted Neon PostgreSQL runtime role. Its copy presents astrology as a reflective framework rather than a guarantee or substitute for professional advice.
+The app's birth-chart calculator works locally with its offline city database and calculation modules. Horoscope and reflection experiences remain in the browser. The public consultation enquiry remains a local demo and does not persist form data. Next.js server-only modules handle authentication, customer and admin operations using Neon PostgreSQL and the restricted runtime role. Its copy presents astrology as a reflective framework rather than a guarantee or substitute for professional advice.
 
 ## Screenshots
 
@@ -89,7 +89,7 @@ The codebase is intended for developers maintaining a small Next.js website. Mos
 - Interactive horoscope explorer with a selectable Sun sign and a prompt for each of the 12 signs.
 - Consultation form with required and optional fields, browser-side validation, and a local demo confirmation.
 - Shared desktop and mobile navigation, footer, and reusable celestial SVG/CSS illustrations.
-- Express-backed customer registration, password login, HTTP-only JWT cookie sessions, and logout.
+- Customer registration, password login, HTTP-only JWT cookie sessions, and logout through Next.js Server Actions.
 - Customer dashboard with a profile, one introductory consultation entitlement, appointment requests, and My Sessions.
 - Admin dashboard protected by a server-verified role, with customer and appointment views, time-slot management, and appointment status actions.
 - PostgreSQL functions for unique introductory-entitlement allocation, slot booking, cancellation, admin status changes, and redemption.
@@ -112,11 +112,11 @@ Versions below are those declared in package.json.
 | eslint-config-next | 16.5.1 | Next.js Core Web Vitals and TypeScript lint rules. |
 | @types/node, @types/react, @types/react-dom | Declared in package.json | Type declarations for Node.js and React APIs. |
 
-The project has no animation library, icon package, or payment integration. Celestial artwork and motion use inline SVG and CSS. Runtime account operations use the Express API; only the backend accesses PostgreSQL.
+The project has no animation library, icon package, or payment integration. Celestial artwork and motion use inline SVG and CSS. Runtime account operations and PostgreSQL access are handled by server-only Next.js modules.
 
 ## Architecture
 
-The App Router maps files in frontend/src/app to URLs. Public pages remain available without accounts. Auth forms and mutations use Next.js Server Actions that make server-to-server requests to Express. The Next.js server forwards only the HTTP-only session cookie; Express verifies JWTs and loads the current account role/status from PostgreSQL for every protected request. Express writes use approved PostgreSQL functions.
+The App Router maps files in frontend/src/app to URLs. Public pages remain available without accounts. Auth forms and mutations use Next.js Server Actions and server-only repositories. These reload the current account role/status from PostgreSQL for protected requests and use approved SECURITY DEFINER PostgreSQL functions for writes. Signup and login share rate limits through Upstash Redis REST so limits work across Vercel instances.
 
 ~~~mermaid
 flowchart TD
@@ -130,9 +130,10 @@ flowchart TD
   Pages --> Horoscope["HoroscopeExplorer (client state)"]
   Pages --> Form["ConsultationForm (client state)"]
   Contact["frontend/src/config/contact.ts (not wired to the form)"]
-  AuthActions["Next.js Server Actions"] --> Express["Express API"]
-  Dashboard["Customer / admin pages"] --> Express
-  Express --> PostgreSQL["Neon PostgreSQL"]
+  AuthActions["Next.js Server Actions"] --> ServerModules["Server-only auth and operations"]
+  Dashboard["Customer / admin pages"] --> ServerModules
+  ServerModules --> PostgreSQL["Neon PostgreSQL"]
+  AuthActions --> RateLimit["Upstash Redis REST rate limiter"]
   PostgreSQL --> Functions["Approved transactional functions"]
 ~~~
 
@@ -142,7 +143,7 @@ frontend/next.config.ts enables Cache Components and partial prefetching, and co
 
 ## Project structure
 
-The Next.js application lives in `frontend/`, the Express API in `backend/`, and PostgreSQL migrations, seeds, and tests in `database/`. Historical Supabase migrations are retained as archival references; the application does not use the Supabase runtime.
+The deployable Next.js application lives in `frontend/`; PostgreSQL migrations, seeds, and tests live in `database/`. `backend/` is retained as legacy local material, including the first-admin provisioning command and historical Express tests/docs; it is not part of the Vercel deployment architecture. Historical Supabase migrations are archival references; the application does not use the Supabase runtime.
 
 ~~~text
 AstroPrism/
@@ -158,7 +159,7 @@ AstroPrism/
 |   |-- src/
 |   |-- public/
 |   `-- screenshots/
-|-- backend/                 (Express + TypeScript API)
+|-- backend/                 (legacy local provisioning and Express reference; not deployed)
 `-- database/
     |-- migrations/           (standalone PostgreSQL baseline and increments; historical Supabase SQL retained)
     |-- seeds/
@@ -173,7 +174,7 @@ AstroPrism/
 | `/services` and `/services/[slug]` | Reading overview and three service detail pages. |
 | `/tools` | Overview of customer horoscope and birth-chart tools. |
 | `/consultation` | Consultation enquiry demo; submissions are not sent or saved. |
-| `/login`, `/register` | Express-backed customer authentication. |
+| `/login`, `/register` | Next.js Server Actions for customer authentication. |
 | `/dashboard` | Protected customer profile, entitlement, appointments, and session history. |
 | `/admin` | Role-protected customer, appointment, and availability management. |
 | `/horoscope` | Protected interactive horoscope and reflection prompts. |
@@ -202,7 +203,7 @@ The consultation enquiry form validates in the browser and displays a local demo
 
 ## Customer accounts and appointment workflow
 
-Signup and password login use the Express API with an HTTP-only JWT cookie. Server actions and server-rendered pages ask Express to verify the current session. The API checks the account role and status from PostgreSQL; approved database functions perform booking, cancellation, and admin mutations.
+Signup and password login use Next.js Server Actions and an HTTP-only JWT cookie. Server actions and server-rendered pages verify the session and reload the current role/status from PostgreSQL. Approved database functions perform registration, booking, cancellation, and admin mutations. Signup and login are rate-limited through a shared Upstash Redis REST store.
 
 The current SQL schema includes `users`, `consultation_entitlements`, `appointment_slots`, and `appointments`. Registration allocates one introductory entitlement. Booking locks the requested slot and entitlement before creating a pending appointment. Admin transitions are constrained to the approved status changes. Completion redeems the entitlement; cancellation restores it and reopens the slot. Migrations are under `database/migrations/`, and SQL tests are under `database/tests/`.
 
@@ -214,7 +215,8 @@ The current SQL schema includes `users`, `consultation_entitlements`, `appointme
 
 - A supported Node.js release and npm.
 - A browser for viewing the site.
-- A running Express backend and its configured Neon PostgreSQL connection for account and appointment functionality.
+- A Neon PostgreSQL pooled connection URL for account and appointment functionality.
+- An Upstash Redis REST database for shared signup/login rate limiting.
 ~~~powershell
 node --version
 npm.cmd --version
@@ -236,22 +238,23 @@ npm ci installs exactly from package-lock.json. When intentionally changing depe
 
 ## Environment variables
 
-The frontend requires the backend API URL and its own canonical origin. Copy `.env.example` to `.env.local` and configure:
+The Next.js server requires database, session-signing and shared rate-limit configuration. Copy `.env.example` to `.env.local` and configure:
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `BACKEND_API_URL` | Yes | Private server-side Express base URL, such as `http://localhost:4000`. Do not prefix this with `NEXT_PUBLIC_`. |
-| `FRONTEND_ORIGIN` | Yes | Exact frontend origin allowed by Express, such as `http://localhost:3000`. |
+| `DATABASE_URL` | Yes | Neon pooled PostgreSQL connection URL for the restricted `astroprism_runtime` role. Server only. |
+| `AUTH_JWT_SECRET` | Yes | Random secret of at least 32 bytes used to sign sessions. Server only. |
+| `JWT_ACCESS_TOKEN_TTL` | No | Allowed JWT expiry; defaults to `15m`. |
+| `UPSTASH_REDIS_REST_URL` | Yes | HTTPS REST endpoint for the shared Upstash Redis rate-limit store. Server only. |
+| `UPSTASH_REDIS_REST_TOKEN` | Yes | Upstash REST token. Server only; never use a `NEXT_PUBLIC_` prefix. |
 
-The frontend does not need database credentials or JWT signing secrets. Keep `BACKEND_API_URL` server-only and keep `.env.local` private; `.gitignore` excludes `.env*`. The backend's Neon URL and JWT secret belong only in `backend/.env`. The WhatsApp placeholder remains separate and is not used by the account system.
+Keep `.env.local` private; `.gitignore` excludes `.env*`. Do not put these values in browser-visible variables. Local signup/login fail closed until the Upstash variables are configured. The WhatsApp placeholder remains separate and is not used by the account system.
 
-### Backend setup
+### First administrator setup
 
-1. Configure the backend environment from `backend/.env.example`; the real `DATABASE_URL` and `AUTH_JWT_SECRET` belong only in the ignored `backend/.env` file.
-2. Configure `frontend/.env.local` using the private `BACKEND_API_URL` and exact `FRONTEND_ORIGIN` values shown above.
-3. Start Express from `backend/` with `npm run dev`, then start Next.js from `frontend/` with `npm run dev`.
-4. Register only customer accounts through `/register`. Admin accounts must be provisioned through the approved database-owner process; public signup cannot choose an admin role.
-5. The frontend cookie is HTTP-only, SameSite=Lax, scoped to the frontend host, and Secure in production. Next.js forwards it server-to-server; JWT logout clears the browser cookie, while immediate revocation requires a server-side token denylist or session store.
+1. Public `/register` creates customer accounts only. Admin accounts are created through the local-only provisioning CLI retained in `backend/`.
+2. Run the interactive provisioning command from `backend/` with `npm run admin:provision`. It prompts for the owner connection and hides the password input; it is not run by the website or Vercel.
+3. The session cookie is HTTP-only, host-only, `Path=/`, `SameSite=Lax`, and Secure in production. Logout clears the cookie; stateless JWT revocation before expiry requires additional server-side session/denylist infrastructure.
 
 ## Available npm scripts
 
@@ -263,7 +266,7 @@ The frontend does not need database credentials or JWT signing secrets. Keep `BA
 | npm.cmd test | Runs fixed-data unit tests for the birth-chart calculation prototype. |
 | npm.cmd run start | Serves the previously built app from .next; run build first. |
 
-`npm.cmd test` runs the fixed-data Astronomy Engine unit tests. It does not replace an end-to-end test against the Express API and Neon deployment.
+`npm.cmd test` runs the authentication, rate-limit, customer/admin repository, and fixed-data birth-chart unit tests. Mocked tests do not replace an end-to-end test against Neon and the configured shared limiter.
 
 ## Lint and production build
 
@@ -320,10 +323,10 @@ AstroPrism is a Next.js App Router project and includes a lockfile and Next.js c
 3. Set the project root to `frontend` (the folder containing the Next.js package.json).
 4. Allow Vercel to detect Next.js from package.json and use the npm lockfile for dependency installation.
 5. Confirm the install command uses the lockfile (normally npm install or Vercel’s automatic npm install) and the build command is npm run build.
-6. Configure `BACKEND_API_URL` and `FRONTEND_ORIGIN` in the frontend runtime. Configure database credentials and JWT signing material only in the backend runtime.
-7. Deploy and inspect the public routes, `/login`, `/register`, `/dashboard`, and `/admin`. Verify protected routes and real account flows against the deployed Express API.
+6. Configure `DATABASE_URL`, `AUTH_JWT_SECRET`, `JWT_ACCESS_TOKEN_TTL`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` in the frontend server runtime. Do not expose them to the browser.
+7. Deploy a preview and inspect the public routes, `/login`, `/register`, `/dashboard`, and `/admin`. Verify protected routes and real account flows against Neon and the shared rate limiter.
 
-No custom output directory or server is configured. Verify the deployment in the Vercel build log. The public consultation form remains demo-only; account functionality requires the Express API to be reachable from the Next.js server.
+No custom output directory or server is configured. Verify the deployment in the Vercel build log. The public consultation form remains demo-only. The Express service is not needed or deployed for application runtime.
 
 ## Current limitations
 
@@ -331,7 +334,7 @@ No custom output directory or server is configured. Verify the deployment in the
 - The WhatsApp number remains unconfigured, and the current form has no WhatsApp handoff.
 - Service prices and paid-session handling are not implemented. Admin-created appointment slots are fixed at 30 minutes.
 - Horoscope content is a fixed set of general reflection prompts, not live or personalized astrology.
-- The frontend tests cover fixed-data birth-chart calculations. No browser end-to-end test currently exercises the full Express/Neon deployment.
+- No browser end-to-end test currently exercises the full Next.js/Neon/Upstash deployment.
 - The public SVG files include starter assets; the site’s celestial artwork is primarily created with component SVG and CSS.
 
 ## Potential future improvements

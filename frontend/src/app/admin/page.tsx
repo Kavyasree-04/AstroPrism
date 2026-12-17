@@ -7,7 +7,8 @@ import { AvailabilitySlotForm, AdminAppointmentList, AdminPendingRequests, Admin
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { logoutAccount } from "@/app/actions/auth";
 import { requireAdminProfile } from "@/lib/authorization";
-import { backendFetch } from "@/lib/backend-api";
+import { AuthError } from "@/lib/server/auth";
+import { createAdminOperationsService } from "@/lib/server/admin";
 
 export const instant = false;
 export const metadata: Metadata = {
@@ -35,16 +36,15 @@ async function AdminDashboardContent() {
   let accountInactive = false;
   let adminData: {
     customers: { id: string; email: string; full_name: string; account_status: "active" | "suspended"; created_at: string; introductoryEntitlementStatus: "available" | "reserved" | "redeemed" | null }[];
-    appointments: { id: string; status: "pending" | "confirmed" | "completed" | "cancelled"; created_at: string; customer: { full_name: string; email: string }; slot: { starts_at: string; ends_at: string }; entitlement: { entitlement_type: "introductory_consultation" } | null }[];
+    appointments: { id: string; status: "pending" | "confirmed" | "completed" | "cancelled"; created_at: string; customer: { full_name: string; email: string }; slot: { starts_at: string; ends_at: string }; entitlement: { entitlement_type: "introductory_consultation" | null } | null }[];
     slots: { id: string; starts_at: string; ends_at: string; is_available: boolean; appointments: { status: "pending" | "confirmed" | "completed" | "cancelled" } | null }[];
   } | null = null;
   try {
-    const response = await backendFetch("/api/admin/dashboard");
-    if (response.status === 401) redirect("/login?next=/admin");
-    if (response.status === 403) accountInactive = true;
-    if (response.ok) adminData = await response.json();
+    adminData = await createAdminOperationsService().getDashboard();
   } catch (error) {
     if (typeof error === "object" && error !== null && "digest" in error) throw error;
+    if (error instanceof AuthError && error.status === 401) redirect("/login?next=/admin");
+    if (error instanceof AuthError && error.status === 403) accountInactive = true;
     adminData = null;
   }
   if (accountInactive) return <AdminNotice detail="This administrator account is no longer active." />;
@@ -146,7 +146,7 @@ async function AdminDashboardContent() {
               <AvailabilitySlotForm />
               {slotsResult.error ? <p className="dashboard-muted" role="alert">Available slots could not be loaded.</p> : <AdminSlotList slots={slots} />}
             </section>
-            <p className="account-footnote">This page checks your current database role on the server. Express enforces authorization for every data request and mutation.</p>
+            <p className="account-footnote">This page checks your current database role on the server before each protected operation.</p>
           </div>
           <SiteFooter variant="admin" />
         </div>

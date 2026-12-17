@@ -7,7 +7,8 @@ import { AppointmentRequestForm, AppointmentStatusMessage, CustomerDashboardNavi
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { logoutAccount } from "@/app/actions/auth";
 import { requireCustomerProfile } from "@/lib/authorization";
-import { backendFetch } from "@/lib/backend-api";
+import { AuthError } from "@/lib/server/auth";
+import { createCustomerOperationsService } from "@/lib/server/customer";
 import { astrologyServices } from "@/data/services";
 import { aboutReadings, guidanceAreas } from "@/data/about-readings";
 import { formatAppointmentRange } from "@/lib/appointments/format";
@@ -87,12 +88,11 @@ async function DashboardContent() {
     availableSlots: { id: string; starts_at: string; ends_at: string; is_available: boolean }[];
   } | null = null;
   try {
-    const response = await backendFetch("/api/customer/dashboard");
-    if (response.status === 401) redirect("/login?next=/dashboard");
-    if (response.status === 403) accountSuspended = true;
-    if (response.ok) dashboardData = await response.json();
+    dashboardData = await createCustomerOperationsService().getDashboard();
   } catch (error) {
     if (typeof error === "object" && error !== null && "digest" in error) throw error;
+    if (error instanceof AuthError && error.status === 401) redirect("/login?next=/dashboard");
+    if (error instanceof AuthError && error.status === 403) accountSuspended = true;
     dashboardData = null;
   }
   if (accountSuspended) {

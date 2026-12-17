@@ -27,7 +27,7 @@ type Appointment = {
   created_at: string;
   customer?: { full_name: string; email: string } | { full_name: string; email: string }[] | null;
   slot?: { starts_at: string; ends_at: string } | { starts_at: string; ends_at: string }[] | null;
-  entitlement?: { entitlement_type: "introductory_consultation" } | { entitlement_type: "introductory_consultation" }[] | null;
+  entitlement?: { entitlement_type: "introductory_consultation" | null } | { entitlement_type: "introductory_consultation" | null }[] | null;
 };
 
 export type CustomerSession = {

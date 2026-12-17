@@ -85,7 +85,7 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
               : "Return to your AstroPrism space and manage your consultations."}</p>
             <div className="auth-private-note">
               <span aria-hidden="true">&#10022;</span>
-              <p><strong>Secure account access</strong><br />AstroPrism verifies your credentials through its Express API. Passwords are securely hashed, and your session is held in an HTTP-only cookie.</p>
+              <p><strong>Secure account access</strong><br />AstroPrism verifies your credentials securely. Passwords are hashed, and your session is held in an HTTP-only cookie.</p>
             </div>
             <div className="auth-orbit" aria-hidden="true"><span>&#10022;</span><i>&#9790;</i><b>&#9808;</b></div>
           </div>

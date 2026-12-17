@@ -1,4 +1,9 @@
-# AstroPrism Express API
+# AstroPrism Legacy Express API and Provisioning Tools
+
+The application runtime now uses Next.js server-only modules in `frontend/` and
+does not deploy or call this Express API. This directory is retained for its
+local first-admin provisioning CLI, historical backend tests, and migration
+reference material. Do not configure it as a Vercel function or public service.
 
 ## Implemented endpoints
 
