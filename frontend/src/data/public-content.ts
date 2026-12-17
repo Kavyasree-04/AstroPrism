@@ -1,0 +1,7 @@
+export const commonQuestions = [
+{question:"Do readings decide what will happen?",answer:"No. AstroPrism presents astrology as a symbolic, reflective practice. Readings do not guarantee events or outcomes, and your decisions remain your own."},
+{question:"Is the Horoscope a personalized birth chart?",answer:"No. It offers general traditional Sun-sign themes and optional reflection prompts. Its date-of-birth finder uses approximate common ranges; it does not calculate a full chart or planetary transits."},
+{question:"Who can use the Horoscope and Birth Chart tools?",answer:"These customer features require an active customer account. The Birth Chart Calculator works in the browser with the details you enter; its documented calculation limitations are shown with the tool."},
+{question:"When is an appointment confirmed?",answer:"Submitting a slot request does not confirm the appointment. It remains pending until an administrator confirms it, and the status is shown in My Sessions."},
+{question:"Does the consultation enquiry form send a message?",answer:"Not currently. The consultation form displays a demo preview only. It does not send or save the enquiry, and a real WhatsApp contact has not been configured."},
+] as const;

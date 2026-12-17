@@ -1,0 +1,243 @@
+﻿/* AstroPrism — Modern Wellness × Luxury Technology visual system. */
+:root{
+  --ink:#202824;--ink-soft:#5c6862;--navy:#173b39;--navy-raised:#244b47;--plum:#574254;--plum-soft:#887486;
+  --champagne:#bd9060;--champagne-bright:#e6c394;--lavender:#d8c8dc;--paper:#f6f2e9;--paper-warm:#e9e5da;
+  --line:rgba(32,40,36,.14);--line-dark:rgba(246,242,233,.18);--surface-card:#fffdf8;--surface-muted:#eeeadf;
+  --ink-secondary:#5c6862;--border-subtle:rgba(32,40,36,.16);--focus-ring:0 0 0 3px rgba(183,99,75,.3);
+  --shadow-card:0 16px 38px rgba(25,47,43,.08);--shadow-raised:0 26px 70px rgba(12,35,33,.22);color-scheme:light
+}
+body{background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65}
+::selection{background:#dfb590;color:#183b38}
+:focus-visible{outline:3px solid #c67a5d;outline-offset:3px}
+.section-wrap{width:min(1180px,calc(100% - 72px))}
+.site-header{height:76px;padding-inline:max(34px,calc((100vw - 1320px)/2));border-bottom:1px solid rgba(255,255,255,.13);background:#173b39;color:#fffaf1;box-shadow:0 5px 22px rgba(16,43,40,.12)}
+.brand{font-size:27px;letter-spacing:-.055em}.prism-mark{color:#e4ba8a}.brand-accent{color:#e7bd8d}
+.main-nav{gap:clamp(15px,2vw,30px)}.main-nav>a:not(.nav-cta),.main-nav .public-section-link{color:#e1e9e3;font-size:13px}
+.main-nav>a:not(.nav-cta):hover,.main-nav>a[aria-current="page"]:not(.nav-cta),.main-nav .public-section-link:hover,.main-nav .public-section-link[aria-current="location"]{color:#f0bf99}
+.main-nav-auth-actions .nav-account-link{border-color:rgba(244,205,164,.65);color:#fff5e8}.main-nav-auth-actions .nav-signup-link{border-color:#d17b5e;background:#d17b5e;color:#fffaf1}
+.nav-cta{border-color:rgba(244,205,164,.65);color:#f1d4b4}.nav-cta:hover{border-color:#d17b5e;background:#d17b5e;color:white}
+.mobile-menu>summary{border-color:rgba(244,205,164,.65);color:#f2d7b6}.mobile-menu-panel{border-color:rgba(246,242,233,.2);background:#173b39}
+.button{min-height:50px;border-radius:3px;letter-spacing:.025em}.button-gold{background:#c56d52;color:#fffaf3;box-shadow:0 7px 18px rgba(132,62,46,.15)}.button-gold:hover{background:#a95341}
+.button-dark{background:#173b39;color:#fffaf1}.button-dark:hover{background:#28534d}.button-quiet{border-color:rgba(246,242,233,.48);color:#fff7eb}.text-link{color:#e7d7c2}.text-link-dark{color:#34534b}.text-link-dark span{color:#b75f49}
+.cosmic-surface{background:radial-gradient(ellipse at 82% 30%,rgba(152,116,135,.2),transparent 34%),radial-gradient(ellipse at 12% 88%,rgba(205,134,102,.14),transparent 35%),linear-gradient(132deg,#173b39 0%,#1d4541 58%,#343044 100%);color:#fffaf1}
+.cosmic-surface-stars{opacity:.2;background-size:510px 430px}
+.hero-section{min-height:min(750px,calc(100svh - 108px));grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:56px;padding-top:82px;padding-bottom:96px}
+.hero-section h1,.interior-hero h1{font-size:clamp(54px,6.2vw,84px);letter-spacing:-.067em;line-height:.98}
+.hero-section h1 em,.interior-hero h1 em{color:#efc49c}.hero-description{max-width:560px;color:#dce5df;font-size:17px;line-height:1.85}
+.hero-principles{color:#c5d1ca}.hero-art{min-height:480px}.cosmic-illustration{max-width:550px}.cosmic-core{border-color:rgba(255,226,193,.8);background:radial-gradient(circle at 34% 28%,#f1d2a8 0%,#c58d6a 39%,#706179 78%,#333047 100%);box-shadow:0 0 54px rgba(229,180,134,.15)}
+.cosmic-orbit{border-color:rgba(237,213,184,.32)}.cosmic-constellation{color:rgba(238,224,204,.47)}.cosmic-glyph{color:#f1c08f;text-shadow:none}.cosmic-caption{color:#d8c8d1}
+.principle-strip{background:#e6e8dc;color:#38524b;border-bottom:1px solid rgba(36,66,58,.13);font-size:16px}.principle-strip i{color:#bd684f}
+.home-about-section{background:#f6f2e9}.home-about-inner{gap:clamp(54px,8vw,120px);padding-block:104px}.home-about-art .cosmic-illustration{width:88%}.home-about-art{background:#e8e4d8;border:1px solid rgba(37,65,57,.12)}
+.approach-art-panel{background:linear-gradient(145deg,#1c4540,#514258)}
+.eyebrow{color:#9b624b;letter-spacing:.16em;font-size:10px}.eyebrow-light{color:#e4d4c4}.eyebrow>span{background:#c3795b}
+.approach-copy h2,.section-heading h2,.about-section-heading h2,.service-detail-heading h2,.consultation-form-intro h2{color:#21332f;letter-spacing:-.06em}
+.approach-copy h2 em,.section-heading h2 em,.about-section-heading h2 em,.service-detail-heading h2 em{color:#a2697d}
+.approach-copy>p:not(.eyebrow),.section-intro{color:#596761}
+.readings-section{background:#eae7dd}.reading-grid,.services-grid,.guidance-grid{gap:20px}
+.reading-card,.service-card,.guidance-card{padding:29px;border:1px solid rgba(34,59,52,.13);border-radius:5px;background:#fbf8f0;box-shadow:0 8px 24px rgba(26,53,46,.035)}
+.reading-card:hover,.service-card:hover,.guidance-card:hover{transform:translateY(-4px);border-color:rgba(190,112,82,.54);box-shadow:0 18px 36px rgba(36,59,52,.11)}
+.reading-card h3{color:#21332f}.reading-card>p,.service-card>p,.guidance-card>p{color:#596761}.card-link,.service-card-link{border-color:rgba(35,63,54,.14);color:#314e46}.card-link span,.service-card-link span{color:#b75f49}
+.home-reading-card[data-service="birth-chart"]{background:#fbf8f0}.home-reading-card[data-service="relationship-reading"]{background:#f0e8ed}.home-reading-card[data-service="year-ahead"]{background:#e8eee5}
+.home-reading-topics li{border-left-color:#c87c60;background:rgba(255,255,255,.55)}.home-reading-topics strong{color:#38534b}.reading-note{color:#5f6a64}
+.home-tools-section{background:linear-gradient(135deg,#203f3c,#373348);color:#fffaf1}.home-tools-section .section-heading h2{color:#fffaf1}.home-tools-section .section-intro{color:#d1d8d0}
+.home-tool-card{border:1px solid rgba(246,242,233,.2);border-top:3px solid #d78364;background:rgba(255,255,255,.055);box-shadow:none}.home-tool-card:nth-child(2){border-top-color:#d8bd8a}.home-tool-card h3{color:#fff7eb}.home-tool-card>p:not(.eyebrow){color:#d6ded7}.home-tool-access{color:#f0c49a}
+.home-tools-account-actions{border-color:rgba(241,207,173,.25);background:rgba(10,27,25,.18)}.home-tools-account-actions a{color:#efc49c}
+.home-booking-section{background:#e8e5db}.home-booking-step{border-left-color:#c8795c}.home-faq-preview{background:#f6f2e9}.home-contact-section{background:#dfe7de}.home-contact-actions .home-contact-preview-link{color:#40594f}
+.intermediate-cta,.home-booking-section .button{border-radius:3px}
+.site-footer{background:#142f2d;color:#f7f1e7}.site-footer .brand-accent{color:#e5ba8d}.footer-links a,.footer-contact a{color:#ecd1ae}.footer-label{color:#e6bd91}
+/* Public editorial pages use alternating paper, sage and plum fields rather than repeated card walls. */
+.interior-hero{min-height:500px;padding:84px max(6vw,calc((100vw - 1180px)/2)) 92px}.interior-hero-copy{max-width:690px}.interior-hero-copy>p:not(.eyebrow){max-width:570px;color:#dce5df;font-size:17px;line-height:1.85}
+.interior-hero-art{max-width:440px}.interior-index{color:#dfc6ad}.services-list{padding-block:80px 96px}.services-list-intro{gap:48px;margin-bottom:34px}.services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.public-service-card{min-height:330px}
+.service-card[data-service="birth-chart"]{border-top:3px solid #c6795d}.service-card[data-service="relationship-reading"]{border-top:3px solid #9a7894}.service-card[data-service="year-ahead"]{border-top:3px solid #82977c}
+.public-info-section{padding-block:72px 94px}.public-info-grid{gap:22px}.public-info-card{padding:32px;border:1px solid rgba(34,59,52,.14);border-radius:5px;background:#fbf8f0;box-shadow:0 10px 28px rgba(26,53,46,.05)}.public-info-card:nth-child(2){background:#edf0e8}.public-info-card h2{color:#263b35;font-size:clamp(29px,3vw,39px)}.public-info-card>p:not(.eyebrow){color:#58665f;font-size:15px;line-height:1.8}
+.public-faq-section{padding-block:64px 100px}.public-faq-item{border-color:rgba(36,63,54,.16)}.public-faq-item summary{min-height:76px;color:#293c36;font-size:21px}.public-faq-item summary span{color:#bb684e}.public-faq-item>p{color:#58665f;line-height:1.8}
+.public-contact-disclosure{border-color:#c8795c;background:#eae7dd;color:#4e5c56}
+.about-page .profile-copy>p:not(.eyebrow){color:#596761}.about-page .guidance-card:nth-child(2){background:#f0e8ed}.about-page .guidance-card:nth-child(3){background:#e8eee5}
+.service-detail-page .service-detail-hero{background-color:#173b39}.service-detail-page .service-topic{border-color:rgba(40,65,57,.14)}
+/* Customer workspace: light, personal content canvas with a calm evergreen navigation rail. */
+.customer-dashboard-page{background:#f0ede4}.customer-dashboard-shell{background:#f0ede4}.customer-dashboard-sidebar{background:#173b39;color:#fffaf1;border-right:1px solid rgba(255,255,255,.08)}
+.customer-dashboard-sidebar-brand,.admin-dashboard-brand{color:#fff8ec}.customer-dashboard-sidebar-brand>span:last-child span,.admin-dashboard-brand>span:last-child span{color:#e5ba8d}
+.customer-dashboard-sidebar-caption{color:#c5d2ca}.customer-dashboard-sidebar nav a,.customer-dashboard-nav-link{color:#d9e3dc}.customer-dashboard-sidebar nav a:hover,.customer-dashboard-nav-link:hover{background:rgba(255,255,255,.08);color:#f1c396}
+.customer-dashboard-sidebar nav a[aria-current="page"],.customer-dashboard-nav-link[aria-current="page"]{border-left-color:#d27a5c;background:rgba(255,255,255,.12);color:#fff7ed}
+.customer-dashboard-sidebar-account{border-color:rgba(238,220,196,.19);background:rgba(10,30,28,.2)}.customer-dashboard-sidebar-account-label,.customer-dashboard-sidebar-account>span{color:#c4d0c9}.customer-dashboard-sidebar-logout button{color:#edc59d}
+.customer-dashboard-page .customer-dashboard-hero{padding:0;background:#f0ede4}.customer-dashboard-page .customer-dashboard-content{width:min(1260px,100%);padding:52px clamp(24px,4vw,58px) 80px}
+.customer-dashboard-page .dashboard-welcome{position:relative;align-items:flex-end;margin:0 0 28px;padding:32px 34px;border:1px solid rgba(245,239,225,.12);border-radius:8px;background:linear-gradient(118deg,#173b39 0%,#25534b 60%,#554253 100%);box-shadow:0 18px 36px rgba(28,54,48,.12)}
+.customer-dashboard-page .dashboard-welcome h1{font-size:clamp(38px,4.5vw,62px);line-height:1.04}.customer-dashboard-page .dashboard-welcome h1 em{color:#efc49c}.customer-dashboard-page .dashboard-welcome>div>p:last-child{max-width:560px;color:#d6e0d9}
+.customer-dashboard-page .dashboard-overview-heading h2{color:#243832}.customer-dashboard-page .dashboard-overview-caption{color:#66736c}.customer-dashboard-page .dashboard-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.customer-dashboard-page .dashboard-overview-card{min-height:172px;border:1px solid rgba(31,63,54,.13);border-radius:6px;background:#fffdf8;box-shadow:0 8px 22px rgba(32,54,47,.055)}
+.customer-dashboard-page .dashboard-overview-card:before{height:3px;background:#c8795c}.customer-dashboard-page .dashboard-overview-card[data-overview="entitlement"]:before{background:#9b7894}.customer-dashboard-page .dashboard-overview-card[data-overview="sessions"]:before{background:#82977c}
+.customer-dashboard-page .dashboard-overview-card .eyebrow{color:#7b5a4b}.customer-dashboard-page .dashboard-overview-value,.customer-dashboard-page .dashboard-overview-time{color:#233b34}.customer-dashboard-page .dashboard-muted{color:#5d6962}.customer-dashboard-page .appointment-status{border-radius:20px}
+.customer-booking-glance{margin:26px 0 42px;padding:25px 28px;border:1px solid rgba(45,75,63,.14);border-radius:7px;background:#e5e9df}
+.customer-booking-glance-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}.customer-booking-glance-heading h2{margin:0;color:#263d35;font:400 clamp(27px,3vw,36px)/1.15 var(--serif);letter-spacing:-.04em}
+.customer-booking-glance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.customer-booking-glance-grid article{display:flex;gap:14px;padding:15px 18px;border-right:1px solid rgba(36,69,57,.16)}.customer-booking-glance-grid article:first-child{padding-left:0}.customer-booking-glance-grid article:last-child{border:0}.booking-glance-number{color:#bd6b52;font:italic 22px var(--serif)}.customer-booking-glance-grid strong{color:#30473e;font-size:13px}.customer-booking-glance-grid p{margin:4px 0 0;color:#5b6961;font-size:12px;line-height:1.55}.customer-booking-glance-note{margin:13px 0 0;color:#68736d;font-size:11px}
+.customer-dashboard-page .dashboard-reading-section{padding:34px 0 46px;border-top:1px solid rgba(40,69,59,.14)}.customer-dashboard-page .dashboard-reading-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.customer-dashboard-page .customer-service-card{min-height:230px;border:1px solid rgba(35,64,55,.13);border-radius:6px;background:#fffdf8;box-shadow:0 8px 22px rgba(32,54,47,.045)}
+.customer-dashboard-page .customer-service-card[data-service="horoscope"]{border-left:3px solid #ba775d}.customer-dashboard-page .customer-service-card[data-service="relationship-reading"]{border-left:3px solid #9b7894}.customer-dashboard-page .customer-service-card[data-service="year-ahead"]{border-left:3px solid #83977b}.customer-dashboard-page .customer-service-card[data-service="birth-chart"]{border-left:3px solid #c39a64}
+.customer-dashboard-page .customer-service-card h3{color:#293d36}.customer-dashboard-page .customer-service-card p{color:#5f6b65}.customer-dashboard-page .customer-service-card>a{color:#9f5846}
+.customer-dashboard-page .dashboard-about-section,.customer-dashboard-page .customer-sessions-panel,.customer-dashboard-page .customer-booking-panel{border:1px solid rgba(37,65,56,.13);border-radius:7px;background:#fffdf8;box-shadow:0 8px 23px rgba(32,54,47,.045)}
+.customer-dashboard-page .dashboard-about-section h2,.customer-dashboard-page .customer-sessions-panel h2,.customer-dashboard-page .customer-booking-panel h2{color:#253a34}
+.customer-dashboard-page .dashboard-about-section blockquote{border-left-color:#c8795c;background:#f3e9e4;color:#4b4647}.customer-dashboard-page .dashboard-guidance-card{background:#edf0e8;border-color:rgba(37,65,56,.12)}.customer-dashboard-page .dashboard-guidance-card:nth-child(2){background:#f0e8ed}
+.customer-dashboard-page .account-alert{border-radius:5px;background:#f5e9df;color:#69453b}
+.customer-dashboard-page .customer-session-filter,.customer-dashboard-page .customer-session-search input{border-radius:4px;background:#fffdf8}.customer-dashboard-page .customer-session-filter.is-active{background:#e8ddd2;color:#6c473b}
+.customer-dashboard-page .customer-slot-card{border-radius:6px;background:#fffdf8}.customer-dashboard-page .customer-slot-card[aria-pressed="true"]{border-color:#bd6b52;background:#f7ece5}
+/* Admin workspace: crisp operations surface distinct from the customer space. */
+.admin-dashboard-page{background:#e9ece7}.admin-dashboard-shell{background:#e9ece7}.admin-dashboard-sidebar{background:#26343b;color:#f8f6ef;border-right:1px solid rgba(255,255,255,.08)}
+.admin-dashboard-sidebar nav a,.admin-dashboard-navigation a{color:#d8dfdf}.admin-dashboard-sidebar nav a:hover,.admin-dashboard-navigation a:hover{background:rgba(255,255,255,.08);color:#f0c59f}.admin-dashboard-sidebar nav a[aria-current="page"],.admin-dashboard-navigation a[aria-current="page"]{border-left-color:#d17b5e;background:rgba(255,255,255,.11);color:#fffaf1}
+.admin-dashboard-page .admin-dashboard-content{max-width:1440px;padding:40px clamp(22px,3.5vw,54px) 78px}.admin-dashboard-page .admin-dashboard-welcome{padding:27px 30px;border-radius:7px;background:linear-gradient(115deg,#263b3b,#394b4a 68%,#554253);box-shadow:0 12px 28px rgba(34,54,52,.12)}.admin-dashboard-page .admin-dashboard-welcome h1{font-size:clamp(36px,4vw,54px)}.admin-dashboard-page .admin-dashboard-welcome h1 em{color:#efc49c}.admin-dashboard-page .admin-dashboard-welcome>div>p:last-child{color:#d6dfdb}
+.admin-dashboard-page .admin-dashboard-overview{padding:28px 0 34px}.admin-dashboard-page .admin-dashboard-section-intro h2{color:#283a38}.admin-dashboard-page .admin-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.admin-dashboard-page .admin-overview-card{min-height:145px;border:1px solid rgba(39,62,58,.12);border-radius:5px;background:#fbfaf5;box-shadow:0 6px 18px rgba(38,54,51,.045)}.admin-dashboard-page .admin-overview-card .eyebrow{color:#6a6c64}.admin-dashboard-page .admin-overview-card strong{color:#253b37}.admin-dashboard-page .admin-overview-card[data-stat="pending"]{border-top:3px solid #bf795a}.admin-dashboard-page .admin-overview-card[data-stat="confirmed"],.admin-dashboard-page .admin-overview-card[data-stat="active"]{border-top:3px solid #668978}.admin-dashboard-page .admin-overview-card[data-stat="suspended"]{border-top:3px solid #a76970}.admin-dashboard-page .admin-overview-card[data-stat="completed"]{border-top:3px solid #82966c}
+.admin-dashboard-page .admin-section-nav{position:sticky;top:76px;z-index:8;border:1px solid rgba(39,62,58,.1);border-radius:0 0 5px 5px;background:rgba(245,246,240,.94);backdrop-filter:blur(12px)}.admin-dashboard-page .admin-section-nav a{color:#405a52}.admin-dashboard-page .admin-section-nav a:hover{color:#a55643}
+.admin-dashboard-page .admin-section{border:1px solid rgba(39,62,58,.13);border-radius:6px;background:#fbfaf5;box-shadow:0 8px 22px rgba(38,54,51,.045)}.admin-dashboard-page .admin-section h2{color:#293c37}.admin-dashboard-page .admin-appointment-filter,.admin-dashboard-page .admin-customer-filter{border-radius:4px;background:#f5f3ec}.admin-dashboard-page .admin-appointment-filter.is-active,.admin-dashboard-page .admin-customer-filter.is-active{border-color:#c6785d;background:#f3e4dc;color:#744636}
+.admin-dashboard-page .admin-customer-row{border-color:rgba(39,62,58,.12)}.admin-dashboard-page .admin-customer-row h3{color:#293d36}.admin-dashboard-page .admin-slot-card,.admin-dashboard-page .admin-slot-row{border-color:rgba(39,62,58,.13);border-radius:4px;background:#f5f3ec}
+/* Auth and astrology workbenches use the same materials with their own compositions. */
+.auth-page .auth-hero{background:linear-gradient(128deg,#173b39 0%,#28534c 58%,#493d50 100%)}.auth-page .auth-layout{max-width:1160px;grid-template-columns:minmax(0,1.08fr) minmax(390px,.82fr)}.auth-page .auth-introduction{padding:20px 0}.auth-page .auth-introduction h1{max-width:620px}.auth-page .auth-card{border-top:3px solid #c8795c;border-radius:7px;background:#fffdf8;box-shadow:0 24px 60px rgba(12,35,33,.24)}.auth-page .auth-card-heading h2{color:#293d36}.auth-page .auth-submit{border-color:#bd684f;background:#bd684f;color:#fffaf3;box-shadow:0 8px 20px rgba(141,67,49,.18)}.auth-page .auth-submit:not(:disabled):hover{border-color:#a95341;background:#a95341}.auth-page .auth-field>input,.auth-page .auth-password-control>input{border-radius:4px;background:#f9f7f0}.auth-page .auth-status{border-radius:4px}
+.birth-chart-calculator{max-width:1190px}.birth-chart-intro,.birth-chart-results-heading{padding:clamp(24px,4vw,44px);border-radius:8px;background:linear-gradient(115deg,#e9e7dc,#f3e9e5)}.birth-chart-form{padding:clamp(22px,3.5vw,38px);border:1px solid rgba(37,65,56,.13);border-radius:7px;background:#fffdf8;box-shadow:0 12px 28px rgba(36,58,50,.055)}.birth-chart-form input,.birth-chart-form select{border-radius:4px;background:#f8f6ef}.birth-chart-position-card{border-radius:5px;background:#fffdf8}.birth-chart-wheel-panel{border-radius:8px;background:#173b39}.birth-chart-wheel-copy h3,.birth-chart-wheel-copy p{color:#fff7eb}
+.horoscope-explorer{border-radius:8px;background:#f2eee5}.sign-button{border-radius:4px}.sign-button.is-selected{border-color:#bd684f;background:#f1e2d9;color:#693e36}.horoscope-reflection-area,.horoscope-reflection-summary-card{border-radius:5px;background:#fffdf8}.horoscope-daily-intention{border-radius:7px;background:#e7ebe0}
+.relationship-reflection,.year-ahead-planner{padding-block:clamp(42px,7vw,78px);background:#f0ece3}.relationship-reflection-inner,.year-ahead-planner-inner{max-width:1140px}.relationship-reflection-section,.year-ahead-planner-section{border-bottom:1px solid rgba(38,65,56,.16)}.relationship-reflection-toggle,.year-ahead-planner-toggle{color:#2a4038}.relationship-reflection-privacy,.year-ahead-reflection-privacy{border-left-color:#c8795c;background:#f1e5df}.relationship-reflection-summary,.year-ahead-reflection-summary{border-radius:7px;background:#e7ebe0}
+/* Layouts tighten progressively; controls remain touch-friendly at each breakpoint. */
+@media(max-width:1100px){.hero-section{gap:26px;padding-inline:5vw}.hero-section h1{font-size:clamp(48px,6.5vw,70px)}.customer-dashboard-page .customer-dashboard-content,.admin-dashboard-page .admin-dashboard-content{padding-inline:24px}.admin-dashboard-page .admin-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.section-wrap{width:min(100% - 44px,720px)}.hero-section{min-height:0;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:64px 74px}.hero-copy{max-width:680px}.hero-art{width:min(100%,470px);min-height:0;justify-self:center}.hero-section .scroll-cue{display:none}.interior-hero{grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);min-height:0;padding:64px 6% 76px}.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.customer-dashboard-sidebar{position:sticky;top:0;z-index:20}.customer-booking-glance-grid{grid-template-columns:1fr}.customer-booking-glance-grid article,.customer-booking-glance-grid article:first-child{padding:12px 0;border-right:0;border-bottom:1px solid rgba(36,69,57,.13)}.customer-booking-glance-grid article:last-child{border-bottom:0}.admin-dashboard-sidebar{position:sticky;top:0;z-index:20}}
+@media(max-width:680px){.site-header{height:68px;padding-inline:18px}.brand{font-size:24px}.section-wrap{width:calc(100% - 36px)}.hero-section{padding:51px 20px 64px}.hero-section h1,.interior-hero h1{font-size:clamp(43px,12vw,60px)}.hero-description{font-size:15px}.hero-art{width:min(100%,350px)}.hero-principles{gap:12px 18px;font-size:11px}.principle-strip{font-size:14px}.home-about-inner{grid-template-columns:1fr;gap:34px;padding-block:58px}.home-about-art{max-width:440px;width:100%;justify-self:center}.section-heading{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:27px}.readings-section{padding:62px 0 66px}.reading-grid,.services-grid,.guidance-grid{grid-template-columns:1fr}.reading-card,.service-card{min-height:0;padding:23px}.reading-card h3{margin-top:24px}.home-tools-inner{padding-block:59px}.home-tools-grid{grid-template-columns:1fr}.home-tool-card{padding:24px}.home-booking-steps{grid-template-columns:1fr}.home-contact-inner{grid-template-columns:1fr}.site-footer .footer-main{grid-template-columns:1fr;gap:26px}.interior-hero{grid-template-columns:1fr;padding:49px 22px 60px}.interior-hero-art{width:min(100%,290px);justify-self:center;min-height:220px}.services-list{padding-block:52px 64px}.public-info-section{padding-block:44px 64px}.public-info-grid{grid-template-columns:1fr}.public-info-card{padding:23px}.public-faq-section{padding-block:38px 70px}.public-faq-item summary{min-height:68px;font-size:18px}
+.customer-dashboard-page .customer-dashboard-content,.admin-dashboard-page .admin-dashboard-content{padding:24px 17px 52px}.customer-dashboard-page .dashboard-welcome{align-items:flex-start;flex-direction:column;gap:18px;padding:24px 21px}.customer-dashboard-page .dashboard-welcome>.button{width:100%}.customer-dashboard-page .dashboard-overview-grid,.customer-dashboard-page .dashboard-reading-grid{grid-template-columns:1fr}.customer-booking-glance{padding:21px 18px}.customer-booking-glance-heading{align-items:flex-start;flex-direction:column}.admin-dashboard-page .admin-dashboard-welcome{align-items:flex-start;flex-direction:column;padding:23px 20px}.admin-dashboard-page .admin-overview-grid{grid-template-columns:1fr 1fr}.admin-dashboard-page .admin-section-nav{top:68px;overflow-x:auto;justify-content:flex-start;white-space:nowrap}.auth-page .auth-layout{grid-template-columns:1fr}.auth-page .auth-card{width:100%;padding:25px 21px}.birth-chart-form{padding:19px 16px}.birth-chart-results-grid{grid-template-columns:1fr}.birth-chart-wheel-panel{grid-template-columns:1fr}.relationship-reflection-intro,.year-ahead-planner-intro{grid-template-columns:1fr}.relationship-reflection-progress-copy,.year-ahead-reflection-progress-copy{align-items:flex-start}}
+@media(max-width:420px){.admin-dashboard-page .admin-overview-grid{grid-template-columns:1fr}.customer-dashboard-page .dashboard-overview-grid{grid-template-columns:1fr}.home-tools-account-actions{align-items:flex-start;flex-direction:column}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-header,.button,.reading-card,.service-card,.guidance-card,.cosmic-surface-stars,.cosmic-orbit,.cosmic-core span{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Admin refinement: Cosmic Editorial materials and clearer operational grouping. */
+.admin-dashboard-page,.admin-dashboard-shell{background:#0c1021}
+.admin-dashboard-sidebar{background:#12182d;color:#f6f0e5;border-color:rgba(217,194,143,.16)}
+.admin-dashboard-page .admin-dashboard-welcome{border:1px solid rgba(217,194,143,.17);background:linear-gradient(118deg,#171d35 0%,#20203b 65%,#30223b 100%);box-shadow:0 18px 44px rgba(0,0,0,.18)}
+.admin-dashboard-page .admin-dashboard-welcome h1 em{color:#dfc894}
+.admin-dashboard-page .admin-dashboard-overview{padding-top:32px}
+.admin-dashboard-page .admin-dashboard-section-intro h2,.admin-dashboard-page .admin-section h2{color:#f5f0e7}
+.admin-dashboard-page .admin-dashboard-section-intro .eyebrow{color:#d6c59b}
+.admin-dashboard-page .admin-overview-card{border:1px solid rgba(217,194,143,.2);border-top:2px solid rgba(217,194,143,.55);border-radius:8px;background:#f5f0e7;box-shadow:0 9px 24px rgba(0,0,0,.15)}
+.admin-dashboard-page .admin-overview-card .eyebrow{color:#6f6874}
+.admin-dashboard-page .admin-overview-card strong{color:#23243a}
+.admin-dashboard-page .admin-overview-card small{color:#655f6c}
+.admin-dashboard-page .admin-overview-card[data-stat="pending"]{border-top-color:#b77a55}
+.admin-dashboard-page .admin-overview-card[data-stat="confirmed"],.admin-dashboard-page .admin-overview-card[data-stat="active"]{border-top-color:#748c7c}
+.admin-dashboard-page .admin-section-nav{border-color:rgba(217,194,143,.2);background:rgba(18,24,45,.96)}
+.admin-dashboard-page .admin-section-nav a{color:#e6d7b6}
+.admin-dashboard-page .admin-section-nav a:hover{color:#fff5df}
+.admin-dashboard-page .admin-section{border:1px solid rgba(217,194,143,.2);background:#f7f2e9;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.admin-dashboard-page .admin-section h2{color:#28253a}
+.admin-dashboard-page .admin-section-caption{color:#67616f}
+.admin-dashboard-page .admin-pending-section{margin:22px 0 25px;padding:19px 21px;border:1px solid rgba(168,124,65,.25);border-left:3px solid #b49760;border-radius:7px;background:#eee7d9}
+.admin-pending-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
+.admin-pending-heading .eyebrow{margin-bottom:5px;color:#7c6844}
+.admin-pending-heading h3{margin:0;color:#29263a;font:clamp(20px,2vw,25px)/1.2 var(--serif)}
+.admin-pending-heading>a{color:#5c4b31;font-size:12px;font-weight:650;text-underline-offset:3px}
+.admin-pending-section .admin-appointment-list{border-color:rgba(45,40,54,.12)}
+.admin-pending-section .admin-appointment-card{padding-block:16px}
+.admin-appointment-service,.admin-appointment-duration{margin:5px 0 0;color:#625b68;font-size:11px;line-height:1.5}
+.admin-dashboard-page .admin-appointment-filter-groups{display:grid;gap:9px;min-width:0}
+.admin-dashboard-page .admin-appointment-filters{align-items:center}
+.admin-dashboard-page .admin-appointment-filter{border-color:rgba(52,45,59,.18);background:#f4eee3;color:#514a59}
+.admin-dashboard-page .admin-appointment-filter.is-active{border-color:#9d8050;background:#e6dcc8;color:#3c3446}
+.admin-dashboard-page .admin-appointment-card{border-color:rgba(49,42,57,.11)}
+.admin-dashboard-page .admin-slot-date-group{margin-top:18px}
+.admin-dashboard-page .admin-slot-date-group>h3{margin:0 0 7px;color:#343043;font:19px/1.3 var(--serif)}
+.admin-dashboard-page .admin-slot-date-group .dashboard-record-list{margin:0;padding:0;list-style:none}
+.admin-dashboard-page .admin-slot-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px;border:1px solid rgba(51,45,60,.12);border-radius:6px;background:#fffdf8}
+.admin-dashboard-page .admin-slot-row+.admin-slot-row{margin-top:7px}
+.admin-dashboard-page .admin-slot-summary{display:grid;gap:4px;min-width:0}
+.admin-dashboard-page .admin-slot-summary>strong{color:#302b3c;font-size:12px;line-height:1.6}
+.admin-dashboard-page .admin-slot-summary>span{color:#6d6673;font-size:10px}
+.admin-dashboard-page .admin-slot-status{font-weight:700}
+.admin-dashboard-page .admin-slot-status.status-available{color:#426a56}
+.admin-dashboard-page .admin-slot-status.status-booked{color:#795b32}
+.admin-dashboard-page .admin-slot-status.status-unknown{color:#766d7a}
+.admin-dashboard-page .admin-customer-entitlement{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin-top:8px!important;color:#6b6470}
+.admin-dashboard-page .admin-customer-entitlement strong{padding:3px 8px;border:1px solid rgba(146,120,78,.24);border-radius:999px;background:#eee7d9;color:#54462f;font-size:10px;font-weight:700;text-transform:capitalize}
+.admin-dashboard-page .admin-customer-entitlement strong[data-entitlement="redeemed"]{border-color:rgba(113,91,111,.22);background:#eee8ef;color:#625168}
+.admin-dashboard-page .admin-customer-entitlement strong[data-entitlement="reserved"]{border-color:rgba(153,111,58,.23);background:#f3ead7;color:#745429}
+.admin-dashboard-page .admin-customer-entitlement strong[data-entitlement="unknown"]{border-color:rgba(128,83,75,.2);background:#f2e7e2;color:#78534a}
+@media(max-width:900px){.admin-dashboard-page .admin-appointment-filter-groups{gap:8px}}
+@media(max-width:620px){.admin-dashboard-page .admin-pending-section{margin:16px 0 20px;padding:15px 12px}.admin-pending-heading{align-items:flex-start;flex-direction:column;gap:8px}.admin-dashboard-page .admin-slot-row{align-items:flex-start;flex-direction:column}.admin-dashboard-page .admin-slot-row form,.admin-dashboard-page .admin-slot-row .text-action{width:100%}.admin-dashboard-page .admin-slot-summary>strong{font-size:11px}.admin-dashboard-page .admin-customer-entitlement{align-items:flex-start;flex-direction:column}}
+
+/* Homepage celestial motion layers complement the existing reduced-motion rules. */
+.home-art-orbit-one{animation:home-orbit-one 112s linear infinite}
+.home-art-orbit-two{animation:home-orbit-two 146s linear infinite}
+.home-art-orbit:before{position:absolute;top:50%;left:0;width:8px;height:8px;border:1px solid rgba(255,245,221,.85);border-radius:50%;background:#d9c28f;box-shadow:0 0 13px rgba(217,194,143,.62);content:"";transform:translate(-50%,-50%)}
+.home-art-orbit-two:before{left:72%;width:6px;height:6px;border-color:rgba(229,214,241,.86);background:#a99abd;box-shadow:0 0 12px rgba(169,154,189,.62)}
+.home-hero .cosmic-surface-stars{animation:star-drift 95s linear infinite,home-star-twinkle 8s ease-in-out infinite alternate}
+@keyframes home-orbit-one{to{transform:rotate(326deg)}}
+@keyframes home-orbit-two{to{transform:rotate(408deg)}}
+@keyframes home-star-twinkle{from{opacity:.28}to{opacity:.58}}
+@media(prefers-reduced-motion:reduce){.home-art-orbit-one,.home-art-orbit-two{animation:none!important}}
+
+
+/* Focused homepage Contact balance: keep the familiar palette, reduce the block's visual weight. */
+.home-contact-section{padding-block:clamp(46px,5.5vw,70px);background:#e8e5db;color:#202824}
+.home-contact-section>.cosmic-surface-stars{opacity:.08}
+.home-contact-inner{min-height:230px;grid-template-columns:minmax(0,1fr) 150px;gap:32px}
+.home-contact-copy{max-width:700px}
+.home-contact-copy .eyebrow{color:#8e614c}
+.home-contact-copy h2{font-size:clamp(36px,4.2vw,52px);color:#21332f;line-height:1.06}
+.home-contact-copy h2 em{color:#a2697d}
+.home-contact-copy>p:not(.eyebrow){max-width:660px;margin:12px 0;color:#596761;font-size:13px;line-height:1.7}
+.home-contact-actions{gap:9px;margin-top:18px}
+.home-contact-actions .button{min-height:42px;padding-inline:16px;font-size:12px}
+.home-contact-actions .button-quiet{border-color:rgba(23,59,57,.42);color:#294740}
+.home-contact-actions .button-quiet:hover{border-color:#173b39;background:#173b39;color:#fffaf1}
+.home-contact-actions .home-contact-preview-link{color:#40594f;font-size:11px}
+.home-contact-orbit{width:132px;height:132px;border-color:rgba(189,144,96,.4);box-shadow:0 0 0 12px rgba(87,66,84,.025),0 0 0 25px rgba(189,144,96,.02)}
+.home-contact-orbit:before,.home-contact-orbit:after{width:160px;height:66px;border-color:rgba(136,116,134,.18)}
+.home-contact-orbit span{font-size:23px}
+@media(max-width:760px){.home-contact-section{padding-block:42px}.home-contact-inner{min-height:0;grid-template-columns:minmax(0,1fr) 118px;gap:20px}.home-contact-orbit{width:108px;height:108px}.home-contact-orbit:before,.home-contact-orbit:after{width:132px;height:54px}}
+@media(max-width:600px){.home-contact-section{padding-block:38px}.home-contact-inner{grid-template-columns:1fr;gap:10px}.home-contact-copy h2{font-size:clamp(35px,9vw,46px)}.home-contact-copy>p:not(.eyebrow){font-size:12px}.home-contact-actions{align-items:flex-start}.home-contact-actions .button{width:auto}.home-contact-orbit{width:76px;height:76px;margin:0 0 0 7px}.home-contact-orbit:before,.home-contact-orbit:after{width:96px;height:39px}.home-contact-orbit span{font-size:18px}}
+
+/* Customer dashboard hierarchy: appointments first, with the established midnight and ivory palette. */
+.customer-dashboard-page,.customer-dashboard-shell,.customer-dashboard-page .customer-dashboard-hero{background:#0a0d19;color:#f4efe5}
+.customer-dashboard-page .customer-dashboard-sidebar{background:#101426;border-right-color:rgba(217,194,143,.14)}
+.customer-dashboard-page .dashboard-welcome{background:linear-gradient(118deg,#101426 0%,#17192d 58%,#282137 100%);border-color:rgba(217,194,143,.2);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.customer-dashboard-page .dashboard-overview-heading h2{color:#f2eee6}
+.customer-dashboard-page .dashboard-overview-caption{color:#aaa7b2}
+.customer-dashboard-page .dashboard-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.customer-dashboard-page .dashboard-overview-card[data-overview="appointment"]{grid-column:1/-1;min-height:190px;padding:24px 27px;border-color:rgba(217,194,143,.38);background:linear-gradient(112deg,#f8f4e9,#eee9df);box-shadow:0 16px 36px rgba(0,0,0,.2)}
+.customer-dashboard-page .dashboard-overview-card[data-overview="entitlement"],.customer-dashboard-page .dashboard-overview-card[data-overview="sessions"]{min-height:140px;background:#f3f0e8}
+.customer-dashboard-page .customer-upcoming-card-heading .eyebrow{color:#786343;font-size:10px}
+.customer-dashboard-page .dashboard-overview-card .dashboard-overview-time{font-size:clamp(20px,2.3vw,29px);line-height:1.35}
+.customer-dashboard-page .customer-next-appointment-context{margin:7px 0 0;color:#666370;font-size:11px;line-height:1.55}
+.customer-dashboard-page .customer-booking-glance{border-color:rgba(217,194,143,.22);background:#121629}
+.customer-dashboard-page .customer-booking-glance-heading h2{color:#f1ece3}
+.customer-dashboard-page .customer-booking-glance-grid strong{color:#efe9dc}
+.customer-dashboard-page .customer-booking-glance-grid p,.customer-dashboard-page .customer-booking-glance-note{color:#bcb8c3}
+.customer-dashboard-page .customer-booking-glance-grid article{border-color:rgba(217,194,143,.17)}
+.customer-dashboard-page .customer-booking-glance .text-link{color:#ead6a7}
+.customer-dashboard-page .customer-slot-date-groups{display:grid;gap:14px}
+.customer-dashboard-page .customer-slot-date-group{min-width:0;padding:13px;border:1px solid rgba(35,33,46,.11);border-radius:var(--radius-control);background:#f2efe7}
+.customer-dashboard-page .customer-slot-date-group>h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 11px;color:#302d39;font:400 20px/1.2 var(--serif)}
+.customer-dashboard-page .customer-slot-date-group>h3>span{color:#706b78;font:600 9px/1.4 var(--sans);letter-spacing:.04em;text-align:right}
+.customer-dashboard-page .customer-slot-date-group .customer-slot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.customer-dashboard-page .customer-slot-date-group .customer-slot-card{min-height:120px;padding:15px;background:#fffefa}
+.customer-dashboard-page .customer-slot-date-group .customer-slot-start{font-size:25px}
+.customer-dashboard-page .customer-slot-empty{margin:0;padding:19px 20px;border:1px dashed rgba(35,33,46,.2);border-radius:var(--radius-control);background:#fffefa;color:#5d5865}
+.customer-dashboard-page .customer-slot-empty p{margin:0;color:#5d5865}
+.customer-dashboard-page .customer-slot-empty p+p{margin-top:7px}
+.customer-dashboard-page .dashboard-reading-section{padding-top:26px;border-top-color:rgba(217,194,143,.12)}
+.customer-dashboard-page .dashboard-reading-card{min-height:190px;padding:18px 20px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.customer-dashboard-page .dashboard-reading-card h3{font-size:clamp(20px,2vw,24px)}
+@media(max-width:760px){.customer-dashboard-page .customer-slot-date-group .customer-slot-grid{grid-template-columns:1fr}.customer-dashboard-page .customer-booking-glance-grid{grid-template-columns:1fr}.customer-dashboard-page .customer-booking-glance-grid article{border-right:0;border-bottom:1px solid rgba(217,194,143,.17)}.customer-dashboard-page .customer-booking-glance-grid article:first-child{padding-left:18px}.customer-dashboard-page .customer-booking-glance-grid article:last-child{border-bottom:0}}
+@media(max-width:560px){.customer-dashboard-page .dashboard-overview-grid{grid-template-columns:1fr}.customer-dashboard-page .dashboard-overview-card[data-overview="appointment"]{grid-column:1/-1;padding:20px}.customer-dashboard-page .customer-slot-date-group{padding:10px}.customer-dashboard-page .customer-slot-date-group>h3{align-items:flex-start;flex-direction:column;gap:4px;font-size:18px}.customer-dashboard-page .customer-slot-date-group>h3>span{text-align:left}.customer-dashboard-page .dashboard-reading-card{min-height:0}}
+
+/* Individual hand-drawn SVG artwork for public-page contexts. */
+.celestial-artwork{position:relative;display:block;isolation:isolate;overflow:visible}
+.celestial-artwork>img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.home-hero-art .celestial-artwork{filter:drop-shadow(0 22px 44px rgba(4,5,15,.32))}
+.home-about-art .celestial-artwork{width:94%;max-width:470px;margin-inline:auto}
+.home-reading-art,.service-card-art{width:48px;height:48px;flex:0 0 48px;filter:drop-shadow(0 3px 8px rgba(12,12,24,.18))}
+.home-tool-symbol{position:absolute;top:13px;right:16px;width:72px;height:72px;opacity:.9;filter:drop-shadow(0 6px 14px rgba(0,0,0,.2))}
+.home-tool-card[data-tool="birth-chart"] .home-tool-symbol{width:82px;height:82px;top:9px;right:10px}
+.home-contact-orbit{width:150px;height:150px;border:0;border-radius:0;box-shadow:none;background:transparent}
+.home-contact-orbit:before,.home-contact-orbit:after{content:none}
+.home-contact-orbit>img{object-fit:contain}
+.service-consultation-art{width:100%;max-width:360px;aspect-ratio:1;justify-self:center}
+.service-detail-art .celestial-artwork{width:min(100%,430px);max-width:100%}
+.horoscope-hero .interior-hero-art:before,.consultation-hero .interior-hero-art:before{content:none}
+.horoscope-hero-artwork,.consultation-hero-artwork{width:min(100%,390px);aspect-ratio:1;margin-inline:auto;filter:drop-shadow(0 16px 34px rgba(2,4,14,.32))}
+.about-profile-art .celestial-artwork{width:100%;max-width:430px;margin-inline:auto}
+.public-info-hero .celestial-artwork{width:min(100%,420px);margin-inline:auto}
+@media(max-width:850px){.home-tool-symbol{width:62px;height:62px}.home-tool-card[data-tool="birth-chart"] .home-tool-symbol{width:68px;height:68px}}
+@media(max-width:760px){.home-contact-orbit{width:118px;height:118px}.service-consultation-art{width:min(72%,260px)}.horoscope-hero-artwork,.consultation-hero-artwork{width:min(100%,315px)}}
+@media(max-width:600px){.home-reading-art,.service-card-art{width:42px;height:42px;flex-basis:42px}.home-tool-symbol{width:56px;height:56px;top:13px;right:13px}.home-tool-card[data-tool="birth-chart"] .home-tool-symbol{width:62px;height:62px;top:10px;right:7px}.home-contact-orbit{width:82px;height:82px;margin:0 0 0 7px}.horoscope-hero-artwork,.consultation-hero-artwork{width:min(100%,280px)}}
+

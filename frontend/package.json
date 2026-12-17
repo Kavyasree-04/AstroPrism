@@ -1,0 +1,29 @@
+{
+  "name": "astroprism",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test src/lib/birth-chart/ephemeris.test.mts src/lib/birth-chart/ascendant.test.mts src/lib/birth-chart/local-time.test.mts src/lib/birth-chart/city-search.test.mts src/lib/birth-chart/chart.test.mts"
+  },
+  "dependencies": {
+    "@formatjs/temporal": "2.0.1",
+    "astronomy-engine": "^2.1.19",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
